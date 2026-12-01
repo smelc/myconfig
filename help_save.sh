@@ -7,8 +7,5 @@ declare -r FILEPATH="/tmp/${FILENAME}.tgz"
 
 (cd "$HOME/.password-store" && tar -czf "$FILEPATH" $(ls .))
 
-scp -o ConnectTimeout=10 -P 58241 "$FILEPATH" clem@schplaf.org:~/helps/.
-echo "saving@schplaf: ✓"
+echo "$FILEPATH"
 
-scp -o ConnectTimeout=10 "$FILEPATH" smelc@makeitso.no-ip.org:~/helps/.
-echo "saving@makeitso: ✓"
