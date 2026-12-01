@@ -164,24 +164,6 @@ apt_install_if_missing bat
 # Instal ghcup
 curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
 
-#######
-# Nix #
-#######
-
-# Install via nixos.org
-
-# Make sure the following is in /etc/nix/nix.conf:
-#
-# substituters = https://cache.nixos.org https://cache.iog.io
-# trusted-public-keys = hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-# experimental-features = nix-command flakes auto-allocate-uids configurable-impure-env
-# allow-import-from-derivation = true
-# build-users-group = nixbld
-# trusted-users = root smelc
-
-# Be sure to run: sudo systemctl restart nix-daemon.service
-# afterwards to have the changes taken into account
-
 #########
 # kitty #
 #########
@@ -292,6 +274,15 @@ sudo ufw allow mdns
 sudo ufw status verbose
 # sudo ufw allow ssh
 # sudo ufw limit ssh
+
+##########
+# clamav #
+##########
+
+sudo apt install clamav clamav-daemon
+sudo systemctl enable --now clamav-freshclam.service
+sudo systemctl enable --now clamav-daemon.service
+# sudo systemctl status clamav-daemon clamav-freshclam --no-pager # to check
 
 ############
 # opencode #
