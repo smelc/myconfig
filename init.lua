@@ -75,14 +75,22 @@ vim.api.nvim_set_keymap('n', '<S-h>', "<cmd>:tabp<CR>", {})
 -- vim.api.nvim_set_keymap('n', '<C-p>', "<cmd>:FZF<CR>", {})
 
 local tb = require('telescope.builtin')
-vim.keymap.set('n', '\\ff', tb.find_files, {})
--- \ff in VISUAL mode: open find_files prefilled with the current selection
-vim.keymap.set('x', '\\ff', function()
-  local sel = table.concat(
+local function get_visual_selection()
+  return table.concat(
     vim.fn.getregion(vim.fn.getpos('v'), vim.fn.getpos('.'), { type = vim.fn.mode() }),
     '\n'
   )
-  tb.find_files({ default_text = sel })
+end
+
+vim.keymap.set('x', '\\tff', function()
+  local selection = get_visual_selection()
+  vim.cmd.tabnew()
+  tb.find_files({ default_text = selection })
+end, { desc = 'Find files in a new tab using selection' })
+vim.keymap.set('n', '\\ff', tb.find_files, {})
+-- \ff in VISUAL mode: open find_files prefilled with the current selection
+vim.keymap.set('x', '\\ff', function()
+  tb.find_files({ default_text = get_visual_selection() })
 end, {})
 vim.keymap.set('n', '\\fg', tb.live_grep, {})
 -- \fg in VISUAL mode: open live_grep prefilled with the current selection
